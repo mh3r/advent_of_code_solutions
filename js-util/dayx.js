@@ -4,18 +4,18 @@ const YEAR = the_year;
 
 function part1(config) {
     let answer = 0;
-    const correctAnswer = undefined
+    const correctAnswer = [undefined]
 
     console.log(`Part 1: ${answer}`)
-    console.assert(correctAnswer === answer, `${answer} should have been ${correctAnswer}`);
+    console.assert(correctAnswer.includes(answer), `${answer} should have been ${correctAnswer}`);
 }
 
 function part2(config) {
     let answer = 0;
-    const correctAnswer = undefined
+    const correctAnswer = [undefined]
 
     console.log(`Part 2: ${answer}`)
-    console.assert(correctAnswer === answer, `${answer} should have been ${correctAnswer}`);
+    console.assert(correctAnswer.includes(answer), `${answer} should have been ${correctAnswer}`);
 }
 
 function main() {
