@@ -44,13 +44,16 @@ function generatePotentialSquares(coords, isPart2 = false) {
 
     // loop through the rest
     for (const coord of copyCoords) {
-      const [dy, dx] = coord.split("_").map(Number);
-      if (!isPart2 && dy - y !== 0) {
+      const [ny, nx] = coord.split("_").map(Number);
+      if (!isPart2 && ny - y !== 0) {
         continue;
       }
-       
-        potentialSquare.push([current, [dy - y, dx - x]]);
-    
+
+      const dx = nx - x;
+      const dy = ny - y;
+      if (dx > 0 && dy >= 0) {
+        potentialSquare.push([current, [dy, dx]]);
+      }
     }
   }
 
@@ -62,14 +65,11 @@ function part2(config) {
   const correctAnswer = [1021];
   const coords = config.coords;
 
-  // TODO 
-  // not very efficient .. i basically do the code twice - should put criteria for one rotation 
   const potentialSquares = generatePotentialSquares(coords, true);
 
   for (const potentialSquare of potentialSquares) {
     answer += detectSquare(potentialSquare, coords);
   }
-  answer = answer / 2;
   console.log(`Part 2: ${answer}`);
   console.assert(
     correctAnswer.includes(answer),
