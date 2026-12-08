@@ -5,7 +5,7 @@ const YEAR = 2026;
 function shortestSequence(input) {
   let retval = 1;
   input = input.replaceAll("?", " ");
-  for (let i = 1; i < input.length; i++) {
+  for (let i = 1; i <= input.length; i++) {
     const stringChunks = splitIntoChunks(input, i);
     if (canCreateSequence(stringChunks)) {
       retval = i;
@@ -13,7 +13,7 @@ function shortestSequence(input) {
     }
   }
   retval = Math.min(retval, input.length);
-  console.log(`${retval}`);
+
   return retval;
 }
 
@@ -25,7 +25,8 @@ function canCreateSequence(chunks) {
     for (let j = 0; j < chunks.length; j++) {
       charCrossSections += chunks[j][i];
     }
-    const uniqueCharacterCount = new Set(charCrossSections.replaceAll(" ", "")).size;
+    const uniqueCharacterCount = new Set(charCrossSections.replaceAll(" ", ""))
+      .size;
     if (uniqueCharacterCount > 1) {
       retval = false;
       break;
@@ -52,10 +53,12 @@ function splitIntoChunks(str, chunkSize) {
 
 function part1(config) {
   let answer = 0;
-  const correctAnswer = [undefined];
+  const correctAnswer = [7971];
 
   for (let line of config.raw) {
-    answer += shortestSequence(line);
+    const tmp = shortestSequence(line);
+    // console.log(` ${line} -> ${tmp}`);
+    answer += tmp;
   }
 
   console.log(`Part 1: ${answer}`);
@@ -67,7 +70,11 @@ function part1(config) {
 
 function part2(config) {
   let answer = 0;
-  const correctAnswer = [undefined];
+  const correctAnswer = [1655];
+
+  let line = config.raw.join("");
+
+  answer = shortestSequence(line);
 
   console.log(`Part 2: ${answer}`);
   console.assert(
@@ -81,7 +88,7 @@ function main() {
   const dataDir = `${baseDir}\\data`;
 
   let inputFile = `${dataDir}\\d4_input.txt`;
-  inputFile = `${baseDir}\\data\\test.txt`;
+//   inputFile = `${baseDir}\\data\\test.txt`;
 
   console.log("Input File: " + inputFile);
   const lines = tools
@@ -94,7 +101,7 @@ function main() {
     raw: lines,
   };
 
-  part1({ ...config });
+  //   part1({ ...config });
   part2({ ...config });
 }
 
