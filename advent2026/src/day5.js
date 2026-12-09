@@ -26,8 +26,9 @@ function part1(config) {
   const correctAnswer = [18827, 4268];
 
   const permutations = permuteAll(config.problems.length, 3);
-
-  answer = calculateAnswer(config.problems, permutations);
+  const answerSet = calculateAnswer(config.problems, permutations);
+  console.log(answerSet);
+  answer = Array.from(answerSet).reduce((a, b) => a + b, 0);
 
   console.log(`Part 1: ${answer}`);
   console.assert(
@@ -55,13 +56,14 @@ function calculateAnswer(problems, permutations) {
 
     for (const index of permutation) {
       const problem = problems[index];
-      value = operations[problem.operation](value, problem.input);
+      const tmpValue = operations[problem.operation](value, problem.input);
+      if (Math.floor(tmpValue / 10 ** 3) < 10) {
+        value = tmpValue;
+      }
     }
     answerSet.add(value);
   }
-
-  console.log(answerSet);
-  return Array.from(answerSet).reduce((a, b) => a + b, 0);
+  return answerSet;
 }
 
 function permuteAll(dataSize, chunkSizes) {
@@ -69,8 +71,8 @@ function permuteAll(dataSize, chunkSizes) {
   for (let i = 1; i <= chunkSizes; i++) {
     result.push(...permute(dataSize, i));
   }
-  // idk premute (0,x) will have infinite loop coz the comparison is done for newhead.length === length as opposed to leftover === 0 
-  result.push([])
+  // idk premute (0,x) will have infinite loop coz the comparison is done for newhead.length === length as opposed to leftover === 0
+  result.push([]);
   return result;
 }
 
@@ -154,7 +156,7 @@ function main() {
   const dataDir = `${baseDir}\\data`;
 
   let inputFile = `${dataDir}\\d5_input.txt`;
-//   inputFile = `${baseDir}\\data\\test.txt`;
+  //   inputFile = `${baseDir}\\data\\test.txt`;
 
   console.log("Input File: " + inputFile);
   const lines = tools
