@@ -44,7 +44,7 @@ function part2(config) {
   console.log(`Part 2: ${answer}`);
   console.assert(
     correctAnswer.includes(answer),
-    `${answer} should have been ${correctAnswer}`,
+    `${answer} should have been ${correctAnswer}`, 
   );
 }
 
@@ -68,16 +68,19 @@ function calculateAnswer(problems, permutations) {
 
 function permuteAll(dataSize, chunkSizes) {
   const result = [];
-  for (let i = 1; i <= chunkSizes; i++) {
+  for (let i = 0; i <= chunkSizes; i++) {
     result.push(...permute(dataSize, i));
   }
-  // idk premute (0,x) will have infinite loop coz the comparison is done for newhead.length === length as opposed to leftover === 0
   result.push([]);
   return result;
 }
 
 function permute(dataSize, chunkSize) {
   const result = [];
+  if (chunkSize === 0) {
+    return [[]];
+  }
+
   const primer = [
     {
       pool: [...Array(dataSize).keys()],
