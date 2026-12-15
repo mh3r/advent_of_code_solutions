@@ -4,7 +4,9 @@ const YEAR = 2026;
 
 function part1(config) {
   let answer = 0;
-  const correctAnswer = [undefined];
+  const correctAnswer = [6, 1676];
+
+  answer = findMiddleEarth(config);
 
   console.log(`Part 1: ${answer}`);
   console.assert(
@@ -22,6 +24,43 @@ function part2(config) {
     correctAnswer.includes(answer),
     `${answer} should have been ${correctAnswer}`,
   );
+}
+
+function findMiddleEarth(config) {
+  const middleElements = config.middleElements;
+  const middleIndex = config.middleIndex;
+  const connections = config.connections;
+
+  let retval = null;
+
+  let currentMid = middleElements[1];
+  let others = middleElements.filter((x) => x !== currentMid);
+
+  const traversed = [...middleElements];
+  for (let i = 1; i <= middleIndex; i++) {
+    currentMid = connections
+      .get(currentMid)
+      ?.find((x) => !traversed.includes(x));
+
+    const nextMidLegs = connections.get(currentMid);
+
+    const tmpOthers = [];
+    for (const other of others) {
+      const otherLegs = connections.get(other);
+      const nextotherLeg = otherLegs.find(
+        (x) => nextMidLegs.includes(x) && !traversed.includes(x),
+      );
+      tmpOthers.push(nextotherLeg);
+    }
+    others = tmpOthers;
+    traversed.push(currentMid, ...others);
+
+    if (i === middleIndex) {
+      retval = currentMid;
+      break;
+    }
+  }
+  return retval;
 }
 
 function prepareconfig(config) {
@@ -55,12 +94,17 @@ function determineMiddleElement(config) {
   const middleIndex = (sides.length / 4 + 1) / 2;
 
   console.log("Corners: ", corners);
-  console.log("Sides: ", sides);
+  
   console.log("Middle Index: ", middleIndex);
 
   config.middleIndex = middleIndex;
 
-  const middleElements = deriveMiddleSide(corners, sides, connections, middleIndex);
+  const middleElements = deriveMiddleSide(
+    corners,
+    sides,
+    connections,
+    middleIndex,
+  );
   config.middleElements = middleElements;
   console.log("Middle Elements: ", middleElements);
 }
@@ -79,7 +123,7 @@ function deriveMiddleSide(corners, sides, connections, middleIndex) {
     const chooseALeg = legs.find(
       (leg) => !topEdge.includes(leg) && perimeterVertices.includes(leg),
     );
-    
+
     if (chooseALeg !== undefined) {
       topEdge.push(chooseALeg);
     } else {
@@ -88,8 +132,11 @@ function deriveMiddleSide(corners, sides, connections, middleIndex) {
     }
   }
 
-  return [topEdge[middleIndex - 1], topEdge[middleIndex], topEdge[middleIndex + 1]] ;
-
+  return [
+    topEdge[middleIndex - 1],
+    topEdge[middleIndex],
+    topEdge[middleIndex + 1],
+  ];
 }
 
 function findVerticesOfElement(connections, element) {
@@ -126,9 +173,9 @@ function main() {
   const dataDir = `${baseDir}\\data`;
 
   let inputFile = `${dataDir}\\d6_input.txt`;
-  inputFile = `${baseDir}\\data\\test.txt`;
+  // inputFile = `${baseDir}\\data\\test.txt`;
 
-  console.log("Input File: " + inputFile);
+  // console.log("Input File: " + inputFile);
   const lines = tools
     .readFileFromLocal(inputFile)
     .split(/\r?\n/)
@@ -141,7 +188,7 @@ function main() {
 
   prepareconfig(config);
 
-  part1({ ...config });
+  // part1({ ...config });
   part2({ ...config });
 }
 
