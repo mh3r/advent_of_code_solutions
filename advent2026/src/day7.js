@@ -99,6 +99,10 @@ function findReferences(instructions, key, isPart2 = false) {
 
 
 // TODO is Part 2 is tricky .. some terms are not defined - only referenced 
+// some definitions are also twice defined 
+// some undefined terms maybe in 'in between' 
+// lots of issues with part 2 
+
 
     if (!instruction) {
       console.log(`Instruction for ${term} has problems.`);
